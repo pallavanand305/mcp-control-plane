@@ -1,0 +1,26 @@
+[project]
+name = "mcp-control-plane"
+version = "0.1.0"
+description = "Lightweight control plane and governance gateway for MCP tools"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["gateway/tests"]
+pythonpath = ["gateway", "gateway/tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+plugins = []
